@@ -1,0 +1,50 @@
+{
+  "request": {
+    "changed_fields": [
+      "raw.tax",
+      "raw.amount"
+    ],
+    "edges": [
+      {
+        "source": "raw.tax",
+        "downstream": "clean.total"
+      },
+      {
+        "source": "raw.amount",
+        "downstream": "clean.total"
+      },
+      {
+        "source": "clean.total",
+        "downstream": "dash.sales"
+      },
+      {
+        "source": "clean.total",
+        "downstream": "raw.tax"
+      },
+      {
+        "source": "raw.sku",
+        "downstream": "dash.count"
+      }
+    ]
+  },
+  "result": {
+    "affected": [
+      {
+        "field": "clean.total",
+        "distance": 1,
+        "from": [
+          "raw.tax",
+          "raw.amount"
+        ]
+      },
+      {
+        "field": "dash.sales",
+        "distance": 2,
+        "from": [
+          "raw.tax",
+          "raw.amount"
+        ]
+      }
+    ]
+  }
+}
